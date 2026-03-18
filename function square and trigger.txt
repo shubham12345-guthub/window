@@ -1,0 +1,47 @@
+SET SERVEROUTPUT ON;
+
+--------------------------------------------------
+-- Q19: Function (Square of Number)
+--------------------------------------------------
+CREATE OR REPLACE FUNCTION square_num (num IN NUMBER)
+RETURN NUMBER
+IS
+   result NUMBER;
+BEGIN
+   result := num * num;
+   RETURN result;
+END;
+/
+
+-- Calling Function
+DECLARE
+   ans NUMBER;
+BEGIN
+   ans := square_num(5);
+   DBMS_OUTPUT.PUT_LINE('Square = ' || ans);
+END;
+/
+
+
+
+--------------------------------------------------
+-- Q20: Trigger (Before Insert)
+--------------------------------------------------
+
+-- Create Table (SQL)
+CREATE TABLE emp_trigger (
+  id NUMBER,
+  name VARCHAR2(50)
+);
+
+-- Create Trigger (PL/SQL)
+CREATE OR REPLACE TRIGGER trg_before_insert
+BEFORE INSERT ON emp_trigger
+FOR EACH ROW
+BEGIN
+   DBMS_OUTPUT.PUT_LINE('Record is being inserted');
+END;
+/
+
+-- Insert Data (SQL)
+INSERT INTO emp_trigger VALUES (1, 'Amit');

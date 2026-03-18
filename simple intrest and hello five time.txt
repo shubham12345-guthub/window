@@ -1,0 +1,28 @@
+-- =========================================
+-- Q13: Simple Interest
+-- Formula: SI = (P * R * N) / 100
+-- =========================================
+SET SERVEROUTPUT ON;
+
+DECLARE
+    p NUMBER := 1000;  -- Principal
+    r NUMBER := 5;     -- Rate
+    n NUMBER := 2;     -- Time
+    si NUMBER;
+BEGIN
+    si := (p * r * n) / 100;
+    DBMS_OUTPUT.PUT_LINE('Simple Interest: ' || si);
+END;
+/
+
+-- =========================================
+-- Q14: Print "Hello World" 5 Times
+-- =========================================
+DECLARE
+    i NUMBER;
+BEGIN
+    FOR i IN 1..5 LOOP
+        DBMS_OUTPUT.PUT_LINE('Hello World');
+    END LOOP;
+END;
+/

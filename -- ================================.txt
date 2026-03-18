@@ -1,0 +1,95 @@
+-- =========================================
+-- Q7: Find Minimum and Maximum Number
+-- =========================================
+SET SERVEROUTPUT ON;
+
+DECLARE
+    a NUMBER := 10;
+    b NUMBER := 20;
+BEGIN
+    IF a > b THEN
+        DBMS_OUTPUT.PUT_LINE('Maximum: ' || a);
+        DBMS_OUTPUT.PUT_LINE('Minimum: ' || b);
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Maximum: ' || b);
+        DBMS_OUTPUT.PUT_LINE('Minimum: ' || a);
+    END IF;
+END;
+/
+
+-- =========================================
+-- Q8: Fibonacci Series
+-- =========================================
+DECLARE
+    n NUMBER := 10;
+    a NUMBER := 0;
+    b NUMBER := 1;
+    c NUMBER;
+    i NUMBER;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Fibonacci Series:');
+    FOR i IN 1..n LOOP
+        DBMS_OUTPUT.PUT_LINE(a);
+        c := a + b;
+        a := b;
+        b := c;
+    END LOOP;
+END;
+/
+
+-- =========================================
+-- Q9: Factorial of a Number
+-- =========================================
+DECLARE
+    n NUMBER := 5;
+    fact NUMBER := 1;
+    i NUMBER;
+BEGIN
+    FOR i IN 1..n LOOP
+        fact := fact * i;
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE('Factorial: ' || fact);
+END;
+/
+
+-- =========================================
+-- Q10: Swap Two Numbers
+-- =========================================
+DECLARE
+    a NUMBER := 5;
+    b NUMBER := 10;
+    temp NUMBER;
+BEGIN
+    temp := a;
+    a := b;
+    b := temp;
+
+    DBMS_OUTPUT.PUT_LINE('After Swap:');
+    DBMS_OUTPUT.PUT_LINE('a = ' || a);
+    DBMS_OUTPUT.PUT_LINE('b = ' || b);
+END;
+/
+
+-- =========================================
+-- Q11: Find Length of String
+-- =========================================
+DECLARE
+    str VARCHAR2(50) := 'HELLO';
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Length: ' || LENGTH(str));
+END;
+/
+
+-- =========================================
+-- Q12: Arithmetic Operations
+-- =========================================
+DECLARE
+    a NUMBER := 10;
+    b NUMBER := 5;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Addition: ' || (a + b));
+    DBMS_OUTPUT.PUT_LINE('Subtraction: ' || (a - b));
+    DBMS_OUTPUT.PUT_LINE('Multiplication: ' || (a * b));
+    DBMS_OUTPUT.PUT_LINE('Division: ' || (a / b));
+END;
+/

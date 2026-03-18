@@ -1,0 +1,93 @@
+2. Student & Department Table
+
+Tables:
+
+tblstud_info99
+
+tbldept
+
+Questions:
+
+Insert 5 records in both tables
+
+Students of IT department
+
+Students of all departments
+
+Students + department info where surname = Patel
+
+Students with roll no (101,102,103)
+
+Names starting with ‘P’
+
+Update surname where rno = 105
+
+Students NOT in Civil or Mechanical
+
+Students with birthday = 31/03/2005
+
+Count students per department (descending order)
+
+ANSWER : 
+
+
+CREATE TABLE tbldept (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(20)
+);
+
+CREATE TABLE tblstud_info99 (
+    rno INT PRIMARY KEY,
+    fname VARCHAR(20),
+    lname VARCHAR(20),
+    dept_id INT,
+    dob DATE,
+    FOREIGN KEY (dept_id) REFERENCES tbldept(dept_id)
+);
+
+
+INSERT INTO tbldept VALUES (1, 'IT');
+INSERT INTO tbldept VALUES (2, 'Civil');
+INSERT INTO tbldept VALUES (3, 'Mechanical');
+INSERT INTO tbldept VALUES (4, 'Electrical');
+INSERT INTO tbldept VALUES (5, 'Computer');
+
+INSERT INTO tblstud_info99 VALUES (101, 'Rahul', 'Patel', 1, '2005-03-31');
+INSERT INTO tblstud_info99 VALUES (102, 'Amit', 'Shah', 2, '2004-07-15');
+INSERT INTO tblstud_info99 VALUES (103, 'Priya', 'Patel', 1, '2005-03-31');
+INSERT INTO tblstud_info99 VALUES (104, 'Neha', 'Joshi', 3, '2003-12-20');
+INSERT INTO tblstud_info99 VALUES (105, 'Kiran', 'Patel', 4, '2005-03-31');
+
+SELECT * FROM tblstud_info99
+WHERE dept_id = 1;
+
+SELECT s.rno, s.fname, s.lname, d.dept_name
+FROM tblstud_info99 s
+JOIN tbldept d ON s.dept_id = d.dept_id;
+
+SELECT s.rno, s.fname, s.lname, d.dept_name
+FROM tblstud_info99 s
+JOIN tbldept d ON s.dept_id = d.dept_id
+WHERE s.lname = 'Patel';
+
+SELECT * FROM tblstud_info99
+WHERE rno IN (101, 102, 103);
+
+SELECT * FROM tblstud_info99
+WHERE fname LIKE 'P%';
+
+UPDATE tblstud_info99
+SET lname = 'Mehta'
+WHERE rno = 105;
+
+SELECT * FROM tblstud_info99
+WHERE dept_id NOT IN (2, 3);
+
+SELECT * FROM tblstud_info99
+WHERE dob = '2005-03-31';
+
+SELECT dept_id, COUNT(*) AS total_students
+FROM tblstud_info99
+GROUP BY dept_id
+ORDER BY total_students DESC;
+

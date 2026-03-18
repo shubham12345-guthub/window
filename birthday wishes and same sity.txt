@@ -1,0 +1,69 @@
+SET SERVEROUTPUT ON;
+
+--------------------------------------------------
+-- TABLE FOR Q15 (Birthday)
+--------------------------------------------------
+CREATE TABLE emp_bday (
+  id NUMBER,
+  name VARCHAR2(50),
+  dob DATE
+);
+
+INSERT INTO emp_bday VALUES (1, 'Amit', TO_DATE('18-03-2005','DD-MM-YYYY'));
+INSERT INTO emp_bday VALUES (2, 'Rahul', TO_DATE('20-05-2004','DD-MM-YYYY'));
+INSERT INTO emp_bday VALUES (3, 'Sneha', TO_DATE('18-03-2003','DD-MM-YYYY'));
+
+--------------------------------------------------
+-- Q15: Cursor (Birthday Wish)
+--------------------------------------------------
+DECLARE
+   CURSOR c1 IS
+      SELECT name FROM emp_bday
+      WHERE TO_CHAR(dob,'DD-MM') = TO_CHAR(SYSDATE,'DD-MM');
+
+   v_name emp_bday.name%TYPE;
+BEGIN
+   OPEN c1;
+   LOOP
+      FETCH c1 INTO v_name;
+      EXIT WHEN c1%NOTFOUND;
+
+      DBMS_OUTPUT.PUT_LINE('Happy Birthday ' || v_name);
+   END LOOP;
+   CLOSE c1;
+END;
+/
+
+--------------------------------------------------
+-- TABLE FOR Q16 (City)
+--------------------------------------------------
+CREATE TABLE emp_city (
+  id NUMBER,
+  name VARCHAR2(50),
+  city VARCHAR2(50)
+);
+
+INSERT INTO emp_city VALUES (1, 'Amit', 'Surat');
+INSERT INTO emp_city VALUES (2, 'Rahul', 'Mumbai');
+INSERT INTO emp_city VALUES (3, 'Sneha', 'Surat');
+INSERT INTO emp_city VALUES (4, 'Priya', 'Delhi');
+
+--------------------------------------------------
+-- Q16: Cursor (Surat Employees)
+--------------------------------------------------
+DECLARE
+   CURSOR c2 IS
+      SELECT name FROM emp_city WHERE city = 'Surat';
+
+   v_name emp_city.name%TYPE;
+BEGIN
+   OPEN c2;
+   LOOP
+      FETCH c2 INTO v_name;
+      EXIT WHEN c2%NOTFOUND;
+
+      DBMS_OUTPUT.PUT_LINE('Employee from Surat: ' || v_name);
+   END LOOP;
+   CLOSE c2;
+END;
+/

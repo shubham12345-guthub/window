@@ -1,0 +1,83 @@
+3. Client Master Table
+
+Table: client_master
+
+Questions:
+
+Insert 10 records
+
+Display all client names
+
+Display full table
+
+Display name, city, state
+
+Describe table structure
+
+Update bal_due of C00001 to 1000
+
+Update city of C00009 to Pune
+
+Add telephone column
+
+Update city of C00005 to Bangalore
+
+Display telephone details
+
+
+ANSWER:
+
+-- 1. Create Table
+CREATE TABLE client_master (
+    client_no VARCHAR(6) PRIMARY KEY,
+    name VARCHAR(20),
+    city VARCHAR(15),
+    state VARCHAR(15),
+    bal_due NUMBER
+);
+
+-- 2. Insert 10 Records
+INSERT INTO client_master VALUES ('C00001', 'Amit', 'Mumbai', 'Maharashtra', 5000);
+INSERT INTO client_master VALUES ('C00002', 'Rahul', 'Delhi', 'Delhi', 3000);
+INSERT INTO client_master VALUES ('C00003', 'Sneha', 'Surat', 'Gujarat', 7000);
+INSERT INTO client_master VALUES ('C00004', 'Karan', 'Pune', 'Maharashtra', 2000);
+INSERT INTO client_master VALUES ('C00005', 'Neha', 'Ahmedabad', 'Gujarat', 4500);
+INSERT INTO client_master VALUES ('C00006', 'Divya', 'Jaipur', 'Rajasthan', 6000);
+INSERT INTO client_master VALUES ('C00007', 'Rohit', 'Bhopal', 'MP', 3500);
+INSERT INTO client_master VALUES ('C00008', 'Anita', 'Chennai', 'Tamil Nadu', 8000);
+INSERT INTO client_master VALUES ('C00009', 'Vikas', 'Nagpur', 'Maharashtra', 1500);
+INSERT INTO client_master VALUES ('C00010', 'Pooja', 'Kolkata', 'West Bengal', 9000);
+
+-- 3. Display All Client Names
+SELECT name FROM client_master;
+
+-- 4. Display Full Table
+SELECT * FROM client_master;
+
+-- 5. Display Name, City, State
+SELECT name, city, state FROM client_master;
+
+-- 6. Describe Table Structure
+DESC client_master;
+
+-- 7. Update bal_due of C00001 to 1000
+UPDATE client_master
+SET bal_due = 1000
+WHERE client_no = 'C00001';
+
+-- 8. Update City of C00009 to Pune
+UPDATE client_master
+SET city = 'Pune'
+WHERE client_no = 'C00009';
+
+-- 9. Add Telephone Column
+ALTER TABLE client_master
+ADD telephone VARCHAR(15);
+
+-- 10. Update City of C00005 to Bangalore
+UPDATE client_master
+SET city = 'Bangalore'
+WHERE client_no = 'C00005';
+
+-- 11. Display Telephone Details
+SELECT name, telephone FROM client_master;

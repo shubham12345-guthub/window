@@ -1,0 +1,90 @@
+4. Employee & Department (JOIN Queries)
+
+Employee names + department names
+
+All employees with department (LEFT JOIN)
+
+All departments with employees (RIGHT JOIN)
+
+FULL JOIN (all employees + departments)
+
+Employee with department average salary
+
+Highest paid employee in each department
+
+Increase salary by 10% for IT department
+
+Delete employees without department
+
+
+ANSWER: 
+
+-- 1. Create Department Table
+CREATE TABLE department (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(20)
+);
+
+-- 2. Create Employee Table
+CREATE TABLE employee (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(20),
+    salary NUMBER,
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES department(dept_id)
+);
+
+-- 3. Insert Records into Department
+INSERT INTO department VALUES (1, 'IT');
+INSERT INTO department VALUES (2, 'HR');
+INSERT INTO department VALUES (3, 'Sales');
+INSERT INTO department VALUES (4, 'Finance');
+
+-- 4. Insert Records into Employee
+INSERT INTO employee VALUES (101, 'Amit', 30000, 1);
+INSERT INTO employee VALUES (102, 'Rahul', 25000, 2);
+INSERT INTO employee VALUES (103, 'Sneha', 28000, 1);
+INSERT INTO employee VALUES (104, 'Karan', 22000, 3);
+INSERT INTO employee VALUES (105, 'Neha', 27000, 4);
+INSERT INTO employee VALUES (106, 'Vikas', 20000, NULL);
+
+-- 5. Employee Names + Department Names (INNER JOIN)
+SELECT e.emp_name, d.dept_name
+FROM employee e
+JOIN department d ON e.dept_id = d.dept_id;
+
+-- 6. All Employees with Department (LEFT JOIN)
+SELECT e.emp_name, d.dept_name
+FROM employee e
+LEFT JOIN department d ON e.dept_id = d.dept_id;
+
+-- 7. All Departments with Employees (RIGHT JOIN)
+SELECT e.emp_name, d.dept_name
+FROM employee e
+RIGHT JOIN department d ON e.dept_id = d.dept_id;
+
+-- 8. Full Join (All Employees + Departments)
+SELECT e.emp_name, d.dept_name
+FROM employee e
+FULL OUTER JOIN department d ON e.dept_id = d.dept_id;
+
+-- 9. Employee with Department Average Salary
+SELECT d.dept_name, AVG(e.salary) AS avg_salary
+FROM employee e
+JOIN department d ON e.dept_id = d.dept_id
+GROUP BY d.dept_name;
+
+-- 10. Highest Paid Employee in Each Department
+SELECT d.dept_name, MAX(e.salary) AS highest_salary
+FROM employee e
+JOIN department d ON e.dept_id = d.dept_id
+GROUP BY d.dept_name;
+
+-- 11. Increase Salary by 10% for IT Department
+UPDATE employee
+SET salary = salary + (salary * 0.10)
+WHERE dept_id = 1;
+
+-- 12. Delete Employees without Department
+DELETE FROM employee
+WHERE dept_id IS NULL;

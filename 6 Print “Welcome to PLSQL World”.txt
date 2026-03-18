@@ -1,0 +1,10 @@
+6 Print “Welcome to PL/SQL World”
+
+answer:
+
+-- PL/SQL Program to print "Welcome to PL/SQL World"
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Welcome to PL/SQL World');
+END;
+/

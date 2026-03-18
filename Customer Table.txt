@@ -1,0 +1,51 @@
+Customer Table
+
+Fields: c_id, c_name, c_contact, c_age, c_city, c_grade
+
+Questions:
+
+Insert 5 records
+
+Display all records
+
+Order by name (ascending)
+
+Max grade by age & city
+
+Customers where age > 20
+
+
+ANSWER:
+
+-- 1. Create Table
+CREATE TABLE customer (
+    c_id INT PRIMARY KEY,
+    c_name VARCHAR(20),
+    c_contact NUMBER(10),
+    c_age INT,
+    c_city VARCHAR(20),
+    c_grade INT
+);
+
+-- 2. Insert 5 Records
+INSERT INTO customer VALUES (1, 'Amit', 9876543210, 22, 'Surat', 3);
+INSERT INTO customer VALUES (2, 'Rahul', 9876543211, 25, 'Mumbai', 4);
+INSERT INTO customer VALUES (3, 'Sneha', 9876543212, 19, 'Delhi', 2);
+INSERT INTO customer VALUES (4, 'Neha', 9876543213, 30, 'Pune', 5);
+INSERT INTO customer VALUES (5, 'Karan', 9876543214, 28, 'Ahmedabad', 4);
+
+-- 3. Display All Records
+SELECT * FROM customer;
+
+-- 4. Order by Name (Ascending)
+SELECT * FROM customer
+ORDER BY c_name ASC;
+
+-- 5. Max Grade by Age & City
+SELECT c_age, c_city, MAX(c_grade) AS max_grade
+FROM customer
+GROUP BY c_age, c_city;
+
+-- 6. Customers where Age > 20
+SELECT * FROM customer
+WHERE c_age > 20;

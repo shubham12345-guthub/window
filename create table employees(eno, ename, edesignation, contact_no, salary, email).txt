@@ -1,0 +1,85 @@
+1. Employees Table
+
+Create Table:
+
+create table employees(eno, ename, edesignation, contact_no, salary, email)
+
+Questions:
+
+Insert 10 records in employees table
+
+Display employees details
+
+Display employee detail of accountant department
+
+Display employees details order by name
+
+Display employees whose salary < 25000
+
+Delete employees whose salary < 10000
+
+Update employee name where eno = 404
+
+Increase salary by 2000 for managers
+
+Show employees with salary between 20000–30000
+
+Names starting with ‘A’
+
+Names starting with ‘D’ and ending with ‘A’
+
+
+
+ANSWER:
+
+1 CREATE TABLE employees (
+    eno INT PRIMARY KEY,
+    ename VARCHAR(20),
+    edesignation VARCHAR(20),
+    contact_no NUMBER(10),
+    salary NUMBER,
+    email VARCHAR(50)
+);
+
+
+2  INSERT INTO employees VALUES (101, 'Amit', 'Manager', 9876543210, 35000, 'amit@mail.com');
+INSERT INTO employees VALUES (102, 'Divya', 'Accountant', 9876543211, 22000, 'divya@mail.com');
+INSERT INTO employees VALUES (103, 'Rahul', 'Clerk', 9876543212, 12000, 'rahul@mail.com');
+INSERT INTO employees VALUES (104, 'Sneha', 'Accountant', 9876543213, 28000, 'sneha@mail.com');
+INSERT INTO employees VALUES (105, 'Karan', 'Manager', 9876543214, 40000, 'karan@mail.com');
+INSERT INTO employees VALUES (106, 'Anita', 'HR', 9876543215, 18000, 'anita@mail.com');
+INSERT INTO employees VALUES (107, 'Deepa', 'Developer', 9876543216, 26000, 'deepa@mail.com');
+INSERT INTO employees VALUES (108, 'Manoj', 'Clerk', 9876543217, 9000, 'manoj@mail.com');
+INSERT INTO employees VALUES (109, 'Asha', 'Accountant', 9876543218, 24000, 'asha@mail.com');
+INSERT INTO employees VALUES (110, 'Rohit', 'Developer', 9876543219, 27000, 'rohit@mail.com');
+
+3 SELECT * FROM employees;
+
+ 4 SELECT * FROM employees 
+WHERE edesignation = 'Accountant';
+
+5 SELECT * FROM employees 
+ORDER BY ename;
+
+6 SELECT * FROM employees 
+WHERE salary < 25000;
+
+7 DELETE FROM employees 
+WHERE salary < 10000;
+
+8 UPDATE employees 
+SET ename = 'Updated_Name' 
+WHERE eno = 404;
+
+9 UPDATE employees 
+SET salary = salary + 2000 
+WHERE edesignation = 'Manager';
+
+10 SELECT * FROM employees 
+WHERE salary BETWEEN 20000 AND 30000;
+
+11 SELECT * FROM employees 
+WHERE ename LIKE 'A%';
+
+12 SELECT * FROM employees 
+WHERE ename LIKE 'D%A';
